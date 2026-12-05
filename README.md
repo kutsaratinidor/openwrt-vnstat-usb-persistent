@@ -1,4 +1,4 @@
-# vnstat on OpenWrt with the database on USB
+# Persistent vnstat on OpenWrt: keep traffic stats on a USB drive across reboots
 
 OpenWrt keeps vnstat's database in `/var/lib/vnstat`, which is tmpfs, so every reboot wipes your traffic stats. `setup-vnstat-usb.sh` moves the database onto a USB drive and makes vnstat start only once that drive is mounted.
 
@@ -7,13 +7,13 @@ OpenWrt keeps vnstat's database in `/var/lib/vnstat`, which is tmpfs, so every r
 The script runs on the router. From your machine:
 
 ```sh
-ssh -i ~/.ssh/id_openwrt root@192.168.1.1 'sh -s' < setup-vnstat-usb.sh
+ssh root@192.168.1.1 'sh -s' < setup-vnstat-usb.sh
 ```
 
 Override defaults by setting env vars inside the ssh command:
 
 ```sh
-ssh -i ~/.ssh/id_openwrt root@192.168.1.1 'IFACES="eth1" MOUNT=/mnt/usb sh -s' < setup-vnstat-usb.sh
+ssh root@192.168.1.1 'IFACES="eth1" MOUNT=/mnt/usb sh -s' < setup-vnstat-usb.sh
 ```
 
 | Var | Default | Meaning |

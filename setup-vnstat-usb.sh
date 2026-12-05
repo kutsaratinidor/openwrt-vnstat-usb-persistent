@@ -3,7 +3,7 @@
 # survive reboots (the default /var/lib/vnstat is tmpfs).
 #
 # Runs ON the router. From your machine:
-#   ssh -i ~/.ssh/id_openwrt root@192.168.1.1 'sh -s' < setup-vnstat-usb.sh
+#   ssh root@192.168.1.1 'sh -s' < setup-vnstat-usb.sh
 #
 # Overrides (env vars, prefix them inside the ssh command):
 #   USB_UUID  filesystem UUID of the USB partition (default: auto-detect the only /dev/sd* partition)
